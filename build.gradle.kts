@@ -35,6 +35,7 @@ plugins {
     id("name.mlopatkin.gradleplugins.freemarker")
     id("name.mlopatkin.gradleplugins.jpackage")
     id("name.mlopatkin.gradleplugins.licenses")
+    kotlin("jvm") version "2.3.0"
 }
 
 dependencies {
@@ -304,6 +305,36 @@ licenses {
         uri("https://reload4j.qos.ch/"),
         License.apache2().withNotice(fromJar("META-INF/NOTICE"))
     )
+
+    binaryDependency(
+        "org.jetbrains:annotations",
+        "JetBrains Annotations",
+        uri("https://github.com/JetBrains/annotations"),
+        License.apache2()
+    )
+
+    binaryDependency(
+        "org.jetbrains.kotlin:kotlin-stdlib",
+        "Kotlin Standard Library",
+        uri("https://kotlinlang.org"),
+        License.apache2()
+    )
+
+//    binaryDependency(
+//        "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+//        "Kotlin Standard Library (JDK7)",
+//        uri("https://kotlinlang.org"),
+//        License.apache2()
+//    )
+
+//    binaryDependency(
+//        "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+//        "Kotlin Standard Library (JDK8)",
+//        uri("https://kotlinlang.org"),
+//        License.apache2()
+//    )
+
+//-----------
 
     sourceDependency(
         "name/mlopatkin/andlogview/thirdparty/observerlist/ObserverList.java",

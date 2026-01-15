@@ -16,6 +16,7 @@
 
 plugins {
     id("name.mlopatkin.andlogview.building.java-library-conventions")
+    kotlin("jvm")
 }
 
 description = "Interaction with a connected device through ADB"
@@ -37,5 +38,16 @@ sourceSets {
         java {
             srcDir(file("third-party/versionCodes/src"))
         }
+    }
+}
+
+tasks.register<JavaExec>("runAdbBridgeSmoke") {
+    group = "verification"
+    description = "Runs a standalone smoke test for AndroidDebugBridge.createBridge"
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("name.mlopatkin.andlogview.device.tools.AdbBridgeSmoke")
+    val adbPath = providers.gradleProperty("adbPath").orNull ?: providers.systemProperty("adb.path").orNull
+    if (adbPath != null) {
+        args(adbPath)
     }
 }
